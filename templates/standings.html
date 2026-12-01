@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Week {{ period }} Final Standings</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 32px 36px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f5;
+      color: #111;
+      width: 920px;
+    }
+    .title-bar {
+      background: #00838f;
+      color: #fff;
+      padding: 14px 18px;
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-align: center;
+      border: 1.5px solid #004d54;
+      margin-bottom: 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      border: 1.5px solid #222;
+      padding: 9px 10px;
+      font-size: 15px;
+      text-align: left;
+    }
+    th {
+      background: #e0f7fa;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    td.num {
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+      width: 72px;
+    }
+    td.rank { text-align: center; width: 56px; font-weight: 700; }
+    td.team { font-weight: 600; }
+    .up { background: #c8e6c9; color: #1b5e20; font-weight: 700; text-align: center; }
+    .down { background: #ffcdd2; color: #b71c1c; font-weight: 700; text-align: center; }
+    .flat { text-align: center; font-weight: 600; }
+    .dash { text-align: center; color: #666; }
+    .footnote {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="title-bar">Week {{ period }} Final Standings</div>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Team</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Ties</th>
+        <th>Movement</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in standings %}
+      <tr>
+        <td class="rank">{{ row.rank }}</td>
+        <td class="team">{{ row.team }}</td>
+        <td class="num">{{ row.wins }}</td>
+        <td class="num">{{ row.losses }}</td>
+        <td class="num">{{ row.ties }}</td>
+        {% if row.movement is none %}
+          <td class="dash">—</td>
+        {% elif row.movement > 0 %}
+          <td class="up">+{{ row.movement }}</td>
+        {% elif row.movement < 0 %}
+          <td class="down">{{ row.movement }}</td>
+        {% else %}
+          <td class="flat">0</td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="footnote">
+    Ranked by cumulative category wins (W+L+T = 9 x weeks).
+    Identical W-L-T share the same rank (e.g. tied for 6th).
+    Sort-within-tie config: {{ tiebreaker }}.
+  </p>
+</body>
+</html>

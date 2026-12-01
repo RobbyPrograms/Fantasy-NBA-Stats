@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Week {{ period }} Results</title>
+  <style>
+    :root {
+      --border: #222;
+      --header-green: #2e7d32;
+      --header-red: #c62828;
+      --header-yellow: #f9a825;
+      --header-yellow-text: #222;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 32px 36px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f5;
+      color: #111;
+      width: 920px;
+    }
+    h1 {
+      margin: 0 0 22px;
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 4px;
+    }
+    th, td {
+      border: 1.5px solid var(--border);
+      padding: 8px 10px;
+      font-size: 14px;
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 13px;
+    }
+    .winners th { background: var(--header-green); }
+    .losers th { background: var(--header-red); }
+    .records th { background: var(--header-yellow); color: var(--header-yellow-text); }
+    td.cat { font-weight: 700; width: 90px; }
+    td.score { font-variant-numeric: tabular-nums; width: 110px; text-align: right; }
+    .badge {
+      display: inline-block;
+      margin-left: 8px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      background: #fff3cd;
+      border: 1px solid #e0a800;
+      color: #7a5b00;
+    }
+    .note {
+      font-size: 11px;
+      color: #555;
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Week {{ period }} Results</h1>
+
+  <h2>Winners</h2>
+  <table class="winners">
+    <thead>
+      <tr><th>Category</th><th>Team</th><th>Score</th></tr>
+    </thead>
+    <tbody>
+      {% for row in winners %}
+      <tr>
+        <td class="cat">{{ row.category }}</td>
+        <td>
+          {{ row.teams | join(', ') }}
+          {% if row.new_record %}<span class="badge">NEW RECORD</span>{% endif %}
+          {% if row.tied_record and not row.new_record %}<span class="badge">TIED RECORD</span>{% endif %}
+        </td>
+        <td class="score">{{ row.display_value }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Losers</h2>
+  <table class="losers">
+    <thead>
+      <tr><th>Category</th><th>Team</th><th>Score</th></tr>
+    </thead>
+    <tbody>
+      {% for row in losers %}
+      <tr>
+        <td class="cat">{{ row.category }}</td>
+        <td>{{ row.teams | join(', ') }}</td>
+        <td class="score">{{ row.display_value }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>All Time Record Holders (Throughout the Seasons)</h2>
+  <table class="records">
+    <thead>
+      <tr><th>Category</th><th>Team</th><th>Score</th></tr>
+    </thead>
+    <tbody>
+      {% for row in records %}
+      <tr>
+        <td class="cat">{{ row.category }}</td>
+        <td>
+          {{ row.team }}
+          {% if row.badge %}<span class="badge">{{ row.badge }}</span>{% endif %}
+        </td>
+        <td class="score">{{ row.value }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="note">TO is inverted (lowest is best). FG% / FT% shown to 4 decimals.</p>
+</body>
+</html>

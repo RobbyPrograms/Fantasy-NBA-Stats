@@ -1,0 +1,92 @@
+"""Render Jinja2 HTML templates to crisp PNGs via Playwright Chromium."""
+
+from __future__ import annotations
+
+from pathlib import Path
+from typing import Any
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from fantasy_recap.config import OUT_DIR, TEMPLATES_DIR, TIEBREAKER
+from fantasy_recap.standings import StandingRow, format_movement
+from fantasy_recap.weekly import CatHighlight
+
+
+def _env() -> Environment:
+    return Environment(
+        loader=FileSystemLoader(str(TEMPLATES_DIR)),
+        autoescape=select_autoescape(["html", "xml"]),
+    )
+
+
+def render_results_html(
+    period: int,
+    winners: list[CatHighlight],
+    losers: list[CatHighlight],
+    records: list[dict[str, Any]],
+) -> str:
+    tmpl = _env().get_template("results.html")
+    return tmpl.render(
+        period=period,
+        winners=winners,
+        losers=losers,
+        records=records,
+    )
+
+
+def render_standings_html(period: int, standings: list[StandingRow]) -> str:
+    tmpl = _env().get_template("standings.html")
+    return tmpl.render(
+        period=period,
+        standings=standings,
+        tiebreaker=TIEBREAKER,
+        format_movement=format_movement,
+    )
+
+
+def html_to_png(html: str, out_path: Path, *, device_scale_factor: float = 2.0) -> Path:
+    """Render HTML string to PNG at 2x device scale for crisp iMessage delivery."""
+    from playwright.sync_api import sync_playwright
+
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(
+            viewport={"width": 960, "height": 800},
+            device_scale_factor=device_scale_factor,
+        )
+        page.set_content(html, wait_until="networkidle")
+        # Size viewport to content so we don't clip or pad excessively.
+        dims = page.evaluate(
+            """() => {
+              const body = document.body;
+              const rect = body.getBoundingClientRect();
+              return {
+                width: Math.ceil(Math.max(rect.width, body.scrollWidth)),
+                height: Math.ceil(Math.max(rect.height, body.scrollHeight)),
+              };
+            }"""
+        )
+        page.set_viewport_size(
+            {"width": max(dims["width"], 920), "height": max(dims["height"], 400)}
+        )
+        page.screenshot(path=str(out_path), full_page=True, type="png")
+        browser.close()
+    return out_path
+
+
+def write_week_images(
+    period: int,
+    winners: list[CatHighlight],
+    losers: list[CatHighlight],
+    records: list[dict[str, Any]],
+    standings: list[StandingRow],
+    out_dir: Path = OUT_DIR,
+) -> tuple[Path, Path]:
+    results_html = render_results_html(period, winners, losers, records)
+    standings_html = render_standings_html(period, standings)
+    results_path = out_dir / f"week_{period}_results.png"
+    standings_path = out_dir / f"week_{period}_standings.png"
+    html_to_png(results_html, results_path)
+    html_to_png(standings_html, standings_path)
+    return results_path, standings_path

@@ -1,0 +1,100 @@
+name: Weekly Fantasy Recap
+
+on:
+  schedule:
+    # 13:00 UTC Mondays ≈ 6:00 AM Mountain (MST) / 7:00 AM (MDT).
+    # GitHub cron can run several minutes late.
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+    inputs:
+      period:
+        description: "Optional matchup period override (leave empty for latest completed)"
+        required: false
+        type: string
+      dry_run:
+        description: "Generate images + upload artifacts without emailing"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  recap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Run unit tests
+        run: pytest -q
+
+      - name: Generate weekly recap
+        id: recap
+        env:
+          LEAGUE_ID: ${{ secrets.LEAGUE_ID }}
+          SEASON_YEAR: ${{ secrets.SEASON_YEAR }}
+          ESPN_S2: ${{ secrets.ESPN_S2 }}
+          SWID: ${{ secrets.SWID }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -euo pipefail
+          ARGS=()
+          PERIOD_INPUT="${{ github.event.inputs.period }}"
+          DRY_INPUT="${{ github.event.inputs.dry_run }}"
+          if [ -n "${PERIOD_INPUT}" ]; then
+            ARGS+=(--period "${PERIOD_INPUT}")
+          fi
+          # schedule runs are never dry-run; workflow_dispatch may be.
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${DRY_INPUT}" = "true" ]; then
+            ARGS+=(--dry-run)
+          fi
+          python -m fantasy_recap.main "${ARGS[@]+"${ARGS[@]}"}"
+
+      - name: Upload PNG artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: week-recap-pngs
+          path: out/*.png
+          if-no-files-found: warn
+
+      - name: Commit updated history.json
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          if git diff --staged --quiet; then
+            echo "No history.json changes to commit."
+          else
+            git commit -m "chore: update history.json after week recap"
+            git push
+          fi
+
+      - name: Failure notice
+        if: failure()
+        run: |
+          echo "Recap job failed. The Python script emails a failure notice when SMTP"
+          echo "secrets are configured. No recap email is sent on failure."
+          echo "Common fixes: refresh ESPN_S2/SWID cookies; fill records_seed.json TODOs;"
+          echo "wait until the matchup period is fully complete (Monday after Sunday games)."

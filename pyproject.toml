@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fantasy-nba-stats"
+version = "1.0.0"
+description = "ESPN fantasy basketball weekly recap images + email"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "espn_api>=0.45.0",
+  "pandas>=2.0.0",
+  "Jinja2>=3.1.0",
+  "playwright>=1.40.0",
+  "python-dotenv>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4.0"]
+
+[project.scripts]
+fantasy-recap = "fantasy_recap.main:main"
+
+[tool.setuptools.packages.find]
+include = ["fantasy_recap*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
