@@ -36,6 +36,7 @@ from fantasy_recap.records import (
     update_records_from_history,
     week_record_flags,
 )
+from fantasy_recap.insights import build_insights
 from fantasy_recap.render import write_week_images
 from fantasy_recap.standings import build_standings, validate_through_week3
 from fantasy_recap.weekly import (
@@ -202,11 +203,13 @@ def run_recap(
             f"{row.wins}-{row.losses}-{row.ties} ({mov})"
         )
 
-    results_png, standings_png = write_week_images(
-        period, winners, losers, records_rows, standings, OUT_DIR
+    insights = build_insights(history, period, owner_map=owners)
+    results_png, standings_png, pulse_png = write_week_images(
+        period, winners, losers, records_rows, standings, insights, OUT_DIR
     )
     print(f"[render] {results_png}")
     print(f"[render] {standings_png}")
+    print(f"[render] {pulse_png}")
 
     body = plain_text_summary(period, winners, losers, standings)
     print("\n" + body)
@@ -219,7 +222,7 @@ def run_recap(
         settings,
         period=period,
         body_text=body,
-        image_paths=[results_png, standings_png],
+        image_paths=[results_png, standings_png, pulse_png],
     )
     print(f"[email] Sent Week {period} Fantasy Recap to {settings.email_to}")
     send_ntfy(

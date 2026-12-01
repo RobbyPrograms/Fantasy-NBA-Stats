@@ -8,6 +8,7 @@ from typing import Any
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from fantasy_recap.config import OUT_DIR, TEMPLATES_DIR, TIEBREAKER
+from fantasy_recap.insights import InsightsData
 from fantasy_recap.standings import StandingRow, format_movement
 from fantasy_recap.weekly import CatHighlight
 
@@ -44,6 +45,11 @@ def render_standings_html(period: int, standings: list[StandingRow]) -> str:
     )
 
 
+def render_insights_html(data: InsightsData) -> str:
+    tmpl = _env().get_template("insights.html")
+    return tmpl.render(data=data)
+
+
 def html_to_png(html: str, out_path: Path, *, device_scale_factor: float = 2.0) -> Path:
     """Render HTML string to PNG at 2x device scale for crisp iMessage delivery."""
     from playwright.sync_api import sync_playwright
@@ -52,11 +58,10 @@ def html_to_png(html: str, out_path: Path, *, device_scale_factor: float = 2.0) 
     with sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(
-            viewport={"width": 960, "height": 800},
+            viewport={"width": 980, "height": 800},
             device_scale_factor=device_scale_factor,
         )
         page.set_content(html, wait_until="networkidle")
-        # Size viewport to content so we don't clip or pad excessively.
         dims = page.evaluate(
             """() => {
               const body = document.body;
@@ -81,12 +86,16 @@ def write_week_images(
     losers: list[CatHighlight],
     records: list[dict[str, Any]],
     standings: list[StandingRow],
+    insights: InsightsData,
     out_dir: Path = OUT_DIR,
-) -> tuple[Path, Path]:
+) -> tuple[Path, Path, Path]:
     results_html = render_results_html(period, winners, losers, records)
     standings_html = render_standings_html(period, standings)
+    insights_html = render_insights_html(insights)
     results_path = out_dir / f"week_{period}_results.png"
     standings_path = out_dir / f"week_{period}_standings.png"
+    insights_path = out_dir / f"week_{period}_pulse.png"
     html_to_png(results_html, results_path)
     html_to_png(standings_html, standings_path)
-    return results_path, standings_path
+    html_to_png(insights_html, insights_path)
+    return results_path, standings_path, insights_path
