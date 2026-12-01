@@ -8,9 +8,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from types import SimpleNamespace  # noqa: E402
+
 from fantasy_recap.form_sos import build_form_sos  # noqa: E402
 from fantasy_recap.heatmap import build_heatmap  # noqa: E402
 from fantasy_recap.insights import build_insights  # noqa: E402
+from fantasy_recap.playoffs import build_playoff_picture  # noqa: E402
 from fantasy_recap.records import RecordBook, RecordEntry  # noqa: E402
 from fantasy_recap.render import write_week_images  # noqa: E402
 from fantasy_recap.standings import StandingRow  # noqa: E402
@@ -105,9 +108,29 @@ def main() -> int:
     insights = build_insights(history, 3)
     heatmap = build_heatmap(history, 3)
     form_sos = build_form_sos(history, 3)
+    league = SimpleNamespace(
+        settings=SimpleNamespace(
+            reg_season_count=18,
+            playoff_team_count=6,
+            playoff_matchup_period_length=1,
+            playoff_seed_tie_rule="H2H_RECORD",
+            team_count=10,
+            _raw_schedule_settings={"playoffReseed": False},
+        )
+    )
+    playoffs = build_playoff_picture(history, 3, league=league)
     out = ROOT / "out"
     paths = write_week_images(
-        3, winners, losers, records, standings, insights, heatmap, form_sos, out
+        3,
+        winners,
+        losers,
+        records,
+        standings,
+        insights,
+        heatmap,
+        form_sos,
+        playoffs,
+        out,
     )
     for path in paths:
         print(f"Wrote {path}")

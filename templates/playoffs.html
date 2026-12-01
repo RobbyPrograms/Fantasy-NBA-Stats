@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Week {{ data.settings.current_week }} Playoff Picture</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 28px 34px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f5;
+      color: #111;
+      width: 1100px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .meta .box {
+      background: #fff;
+      border: 1.5px solid #222;
+      padding: 10px 12px;
+    }
+    .meta .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: #666;
+      font-weight: 700;
+    }
+    .meta .value {
+      margin-top: 4px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+    .blurb {
+      background: #fff;
+      border: 1.5px solid #222;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 14px;
+    }
+    th, td {
+      border: 1.5px solid #222;
+      padding: 8px 8px;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    th {
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .team-name { font-weight: 700; font-size: 13px; }
+    .owner { font-size: 11px; color: #555; margin-top: 2px; }
+    .num { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .status {
+      text-align: center;
+      font-weight: 800;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+    .status.in { background: #c8e6c9; color: #1b5e20; }
+    .status.bubble { background: #fff59d; color: #6d4c00; }
+    .status.out { background: #ffcdd2; color: #b71c1c; }
+    .seed { text-align: center; font-weight: 800; width: 48px; }
+    .note { font-size: 11px; color: #444; }
+    .plus { color: #1b5e20; font-weight: 800; }
+    .minus { color: #b71c1c; font-weight: 800; }
+    .bracket {
+      background: #fff;
+      border: 1.5px solid #222;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .bracket .title {
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 12px;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+    .footer {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 11px;
+      color: #555;
+    }
+    .cutoff-line td {
+      border-top: 3px solid #00838f;
+    }
+  </style>
+</head>
+<body>
+  <h1>Week {{ data.settings.current_week }} Playoff Picture</h1>
+  <div class="subtitle">Live race using ESPN league settings — not a guess</div>
+
+  <div class="meta">
+    <div class="box">
+      <div class="label">Regular season</div>
+      <div class="value">{{ data.settings.reg_season_weeks }} weeks</div>
+    </div>
+    <div class="box">
+      <div class="label">Playoff teams</div>
+      <div class="value">Top {{ data.settings.playoff_teams }}</div>
+    </div>
+    <div class="box">
+      <div class="label">Weeks left</div>
+      <div class="value">{{ data.settings.weeks_remaining }}</div>
+    </div>
+    <div class="box">
+      <div class="label">Cutoff ({{ data.settings.playoff_teams }}th)</div>
+      <div class="value">{{ data.cutoff_wins }} wins</div>
+    </div>
+  </div>
+
+  <div class="blurb">{{ data.settings.format_blurb }}</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Status</th>
+        <th>Seed</th>
+        <th>Rk</th>
+        <th>Team</th>
+        <th>Record</th>
+        <th>vs Cutoff</th>
+        <th>vs 1st</th>
+        <th>Note</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data.rows %}
+      <tr class="{% if loop.index == data.settings.playoff_teams %}cutoff-line{% endif %}">
+        <td class="status {{ row.status_css }}">{{ row.status }}</td>
+        <td class="seed">{% if row.seed %}{{ row.seed }}{% else %}—{% endif %}</td>
+        <td class="num">{{ row.rank }}</td>
+        <td>
+          <div class="team-name">{{ row.team }}</div>
+          {% if row.owner %}<div class="owner">{{ row.owner }}</div>{% endif %}
+        </td>
+        <td class="num">{{ row.record }}</td>
+        <td class="num {% if row.vs_cutoff > 0 %}plus{% elif row.vs_cutoff < 0 %}minus{% endif %}">
+          {% if row.vs_cutoff > 0 %}+{% endif %}{{ row.vs_cutoff }}
+        </td>
+        <td class="num {% if row.vs_first > 0 %}plus{% elif row.vs_first < 0 %}minus{% endif %}">
+          {% if row.vs_first > 0 %}+{% endif %}{{ row.vs_first }}
+        </td>
+        <td class="note">{{ row.note }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if data.bracket_lines %}
+  <div class="bracket">
+    {% for line in data.bracket_lines %}
+      {% if loop.first %}
+        <div class="title">{{ line }}</div>
+      {% else %}
+        <div>{{ line }}</div>
+      {% endif %}
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <div class="footer">
+    Cutoff line drawn under the last playoff spot. Category-win gaps assume current standings continue;
+    ESPN seeds tied teams with {{ data.settings.playoff_seed_tie_rule }}.
+  </div>
+</body>
+</html>

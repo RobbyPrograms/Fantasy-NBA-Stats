@@ -39,6 +39,7 @@ from fantasy_recap.records import (
 from fantasy_recap.form_sos import build_form_sos
 from fantasy_recap.heatmap import build_heatmap
 from fantasy_recap.insights import build_insights
+from fantasy_recap.playoffs import build_playoff_picture
 from fantasy_recap.render import write_week_images
 from fantasy_recap.standings import build_standings, validate_through_week3
 from fantasy_recap.weekly import (
@@ -208,27 +209,41 @@ def run_recap(
     insights = build_insights(history, period, owner_map=owners)
     heatmap = build_heatmap(history, period, owner_map=owners)
     form_sos = build_form_sos(history, period, owner_map=owners)
-    results_png, standings_png, pulse_png, heatmap_png, form_sos_png = (
-        write_week_images(
-            period,
-            winners,
-            losers,
-            records_rows,
-            standings,
-            insights,
-            heatmap,
-            form_sos,
-            OUT_DIR,
-        )
+    playoffs = build_playoff_picture(
+        history, period, league=client.league, owner_map=owners
+    )
+    (
+        results_png,
+        standings_png,
+        pulse_png,
+        heatmap_png,
+        form_sos_png,
+        playoffs_png,
+    ) = write_week_images(
+        period,
+        winners,
+        losers,
+        records_rows,
+        standings,
+        insights,
+        heatmap,
+        form_sos,
+        playoffs,
+        OUT_DIR,
     )
     print(f"[render] {results_png}")
     print(f"[render] {standings_png}")
     print(f"[render] {pulse_png}")
     print(f"[render] {heatmap_png}")
     print(f"[render] {form_sos_png}")
+    print(f"[render] {playoffs_png}")
 
     body = plain_text_summary(period, winners, losers, standings)
     print("\n" + body)
+    print("\n=== Playoff format (from ESPN) ===")
+    print(playoffs.settings.format_blurb)
+    for line in playoffs.bracket_lines:
+        print(line)
 
     if dry_run:
         print("[dry-run] Skipping email/ntfy. Images + history written.")
@@ -244,6 +259,7 @@ def run_recap(
             pulse_png,
             heatmap_png,
             form_sos_png,
+            playoffs_png,
         ],
     )
     print(f"[email] Sent Week {period} Fantasy Recap to {settings.email_to}")
