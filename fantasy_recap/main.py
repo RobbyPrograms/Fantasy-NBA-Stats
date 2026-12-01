@@ -36,11 +36,13 @@ from fantasy_recap.records import (
     update_records_from_history,
     week_record_flags,
 )
+from fantasy_recap.acquisitions import build_acquisitions
 from fantasy_recap.form_sos import build_form_sos
 from fantasy_recap.heatmap import build_heatmap
 from fantasy_recap.insights import build_insights
 from fantasy_recap.playoffs import build_playoff_picture
 from fantasy_recap.render import write_week_images
+from fantasy_recap.swings import build_swings
 from fantasy_recap.standings import build_standings, validate_through_week3
 from fantasy_recap.weekly import (
     build_all_time_rows,
@@ -212,6 +214,8 @@ def run_recap(
     playoffs = build_playoff_picture(
         history, period, league=client.league, owner_map=owners
     )
+    acquisitions = build_acquisitions(client, period, owner_map=owners)
+    swings = build_swings(client, period, owner_map=owners)
     (
         results_png,
         standings_png,
@@ -219,6 +223,7 @@ def run_recap(
         heatmap_png,
         form_sos_png,
         playoffs_png,
+        impact_png,
     ) = write_week_images(
         period,
         winners,
@@ -229,6 +234,8 @@ def run_recap(
         heatmap,
         form_sos,
         playoffs,
+        acquisitions,
+        swings,
         OUT_DIR,
     )
     print(f"[render] {results_png}")
@@ -237,6 +244,7 @@ def run_recap(
     print(f"[render] {heatmap_png}")
     print(f"[render] {form_sos_png}")
     print(f"[render] {playoffs_png}")
+    print(f"[render] {impact_png}")
 
     body = plain_text_summary(period, winners, losers, standings)
     print("\n" + body)
@@ -244,6 +252,9 @@ def run_recap(
     print(playoffs.settings.format_blurb)
     for line in playoffs.bracket_lines:
         print(line)
+    print("\n=== Difference makers ===")
+    for event in swings.events:
+        print(f"  {event.headline} [{', '.join(event.flips)}]")
 
     if dry_run:
         print("[dry-run] Skipping email/ntfy. Images + history written.")
@@ -260,6 +271,7 @@ def run_recap(
             heatmap_png,
             form_sos_png,
             playoffs_png,
+            impact_png,
         ],
     )
     print(f"[email] Sent Week {period} Fantasy Recap to {settings.email_to}")

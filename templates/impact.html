@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Week {{ period }} Impact</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 28px 34px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f5;
+      color: #111;
+      width: 1100px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h2 {
+      margin: 16px 0 8px;
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.35px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      margin-bottom: 8px;
+    }
+    th, td {
+      border: 1.5px solid #222;
+      padding: 8px 8px;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    th {
+      background: #111;
+      color: #fff;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .team-name { font-weight: 700; font-size: 13px; }
+    .owner { font-size: 11px; color: #555; margin-top: 2px; }
+    .num { text-align: center; font-variant-numeric: tabular-nums; font-weight: 700; }
+    .bar-wrap { width: 140px; }
+    .track {
+      height: 10px;
+      background: #ecece8;
+      border: 1px solid #999;
+    }
+    .fill { height: 100%; background: #00838f; }
+    .fill.hot { background: #c62828; }
+    .adds {
+      font-size: 11px;
+      color: #444;
+      max-width: 360px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid #b71c1c;
+      background: #ffebee;
+      color: #b71c1c;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      margin-right: 6px;
+    }
+    .badge.soft {
+      border-color: #e0a800;
+      background: #fff8e1;
+      color: #7a5b00;
+    }
+    .swing {
+      background: #fff;
+      border: 1.5px solid #222;
+      padding: 10px 12px;
+      margin: 8px 0;
+    }
+    .swing .line1 {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .swing .meta {
+      margin-top: 4px;
+      font-size: 11px;
+      color: #555;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+    }
+    .empty {
+      background: #fff;
+      border: 1.5px solid #222;
+      padding: 12px;
+      color: #555;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Week {{ period }} Impact</h1>
+  <div class="subtitle">Matchup acquisitions used + players who swung category results</div>
+
+  <h2>Matchup Acquisitions (limit {{ acquisitions.week_limit }}/week)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Team</th>
+        <th>This Week</th>
+        <th>Left</th>
+        <th>Usage</th>
+        <th>Season Adds</th>
+        <th>Players Added</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in acquisitions.rows %}
+      <tr>
+        <td>
+          <div class="team-name">{{ row.team }}</div>
+          {% if row.owner %}<div class="owner">{{ row.owner }}</div>{% endif %}
+        </td>
+        <td class="num">{{ row.week_adds }}/{{ row.week_limit }}</td>
+        <td class="num">{{ row.week_remaining }}</td>
+        <td class="bar-wrap">
+          <div class="track">
+            <div class="fill {% if row.week_adds >= row.week_limit %}hot{% endif %}" style="width: {{ row.bar_pct if row.bar_pct <= 100 else 100 }}%"></div>
+          </div>
+        </td>
+        <td class="num">{{ row.season_adds }}</td>
+        <td class="adds">
+          {% if row.adds %}{{ row.adds|join(', ') }}{% else %}—{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <h2>Difference Makers (“without this player…”)</h2>
+  {% if swings.events %}
+    {% for event in swings.events %}
+    <div class="swing">
+      <div class="line1">
+        {% if event.matchup_flip %}<span class="badge">MATCHUP FLIP</span>{% else %}<span class="badge soft">CATEGORY SWING</span>{% endif %}
+        {{ event.headline }}
+      </div>
+      <div class="meta">
+        {{ event.label }} vs {{ event.opponent }}
+        · flipped {{ event.flips|join(', ') }}
+        · player PTS {{ event.player_pts|int }}
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty">No single-player matchup flips detected this week (or lineups unavailable).</div>
+  {% endif %}
+
+  <div class="note">
+    Swings recompute the week’s category totals after removing one player’s counting stats
+    (FG%/FT% rebuilt from FGM/FGA and FTM/FTA). Only winning sides are scanned for “saved the matchup” stories.
+    Acquisitions count FREEAGENT/WAIVER adds during the matchup period (limit from ESPN settings).
+  </div>
+</body>
+</html>

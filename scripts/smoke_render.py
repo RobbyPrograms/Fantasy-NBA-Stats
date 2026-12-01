@@ -10,6 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from types import SimpleNamespace  # noqa: E402
 
+from fantasy_recap.acquisitions import AcquisitionRow, AcquisitionsData  # noqa: E402
 from fantasy_recap.form_sos import build_form_sos  # noqa: E402
 from fantasy_recap.heatmap import build_heatmap  # noqa: E402
 from fantasy_recap.insights import build_insights  # noqa: E402
@@ -17,6 +18,7 @@ from fantasy_recap.playoffs import build_playoff_picture  # noqa: E402
 from fantasy_recap.records import RecordBook, RecordEntry  # noqa: E402
 from fantasy_recap.render import write_week_images  # noqa: E402
 from fantasy_recap.standings import StandingRow  # noqa: E402
+from fantasy_recap.swings import SwingEvent, SwingsData  # noqa: E402
 from fantasy_recap.weekly import CatHighlight, build_all_time_rows  # noqa: E402
 
 
@@ -119,6 +121,44 @@ def main() -> int:
         )
     )
     playoffs = build_playoff_picture(history, 3, league=league)
+    acquisitions = AcquisitionsData(
+        period=3,
+        week_limit=7,
+        rows=[
+            AcquisitionRow(
+                team="Kessler and Co.",
+                owner="Doug Snell",
+                label="Kessler and Co. (Doug Snell)",
+                week_adds=3,
+                week_limit=7,
+                week_remaining=4,
+                season_adds=26,
+                adds=["Player A", "Player B", "Player C"],
+                bar_pct=42.86,
+                over_limit=False,
+            )
+        ],
+    )
+    swings = SwingsData(
+        period=3,
+        events=[
+            SwingEvent(
+                team="Kessler and Co.",
+                owner="Doug Snell",
+                label="Kessler and Co. (Doug Snell)",
+                opponent="Generator Baby",
+                player="Nikola Jokic",
+                before="6-3-0",
+                after="3-6-0",
+                before_wins=6,
+                after_wins=3,
+                flips=["REB", "AST", "PTS"],
+                matchup_flip=True,
+                player_pts=80.0,
+                headline="Without Nikola Jokic, Kessler and Co. loses the matchup (6-3-0 → 3-6-0)",
+            )
+        ],
+    )
     out = ROOT / "out"
     paths = write_week_images(
         3,
@@ -130,6 +170,8 @@ def main() -> int:
         heatmap,
         form_sos,
         playoffs,
+        acquisitions,
+        swings,
         out,
     )
     for path in paths:
