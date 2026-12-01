@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Week {{ data.period }} Form &amp; SOS</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 28px 34px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f5;
+      color: #111;
+      width: 1100px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    th, td {
+      border: 1.5px solid #222;
+      padding: 8px 8px;
+      font-size: 12px;
+      vertical-align: middle;
+      text-align: left;
+    }
+    th {
+      background: #111;
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+    th.team-col { text-align: left; }
+    .team-name { font-weight: 700; font-size: 13px; }
+    .owner { font-size: 11px; color: #555; margin-top: 2px; }
+    .rank {
+      text-align: center;
+      font-weight: 800;
+      width: 44px;
+    }
+    .season {
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      width: 78px;
+    }
+    .chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .chip {
+      border: 1px solid #222;
+      min-width: 64px;
+      text-align: center;
+      padding: 4px 6px;
+      line-height: 1.15;
+    }
+    .chip .wk {
+      display: block;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      opacity: 0.85;
+    }
+    .chip .rec {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .chip.hot { background: #c8e6c9; color: #1b5e20; }
+    .chip.warm { background: #fff59d; color: #6d4c00; }
+    .chip.cold { background: #ffcdd2; color: #b71c1c; }
+    .form-total {
+      text-align: center;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      width: 78px;
+    }
+    .trend {
+      text-align: center;
+      font-weight: 800;
+      width: 88px;
+    }
+    .trend.up { background: #e8f5e9; color: #1b5e20; }
+    .trend.down { background: #ffebee; color: #b71c1c; }
+    .trend.flat { color: #444; }
+    .sos-cell { width: 190px; }
+    .sos-top {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 4px;
+    }
+    .sos-track {
+      height: 10px;
+      background: #ecece8;
+      border: 1px solid #999;
+    }
+    .sos-fill {
+      height: 100%;
+      background: #00838f;
+    }
+    .sos-note {
+      margin-top: 4px;
+      font-size: 10px;
+      color: #666;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 180px;
+    }
+    .hard {
+      font-size: 10px;
+      color: #006064;
+      font-weight: 700;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #555;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Week {{ data.period }} Form &amp; SOS</h1>
+  <div class="subtitle">
+    Last {{ data.form_weeks|length }} week{{ 's' if data.form_weeks|length != 1 else '' }} form
+    (W{{ data.form_weeks[0] }}{% if data.form_weeks|length > 1 %}–W{{ data.form_weeks[-1] }}{% endif %})
+    + strength of schedule (avg opponent win%)
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="team-col">Team</th>
+        <th>Rk</th>
+        <th>Season</th>
+        <th>Recent Form</th>
+        <th>L{{ data.form_weeks|length }} Tot</th>
+        <th>Trend</th>
+        <th>SOS</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data.rows %}
+      <tr>
+        <td>
+          <div class="team-name">{{ row.team }}</div>
+          {% if row.owner %}<div class="owner">{{ row.owner }}</div>{% endif %}
+        </td>
+        <td class="rank">{{ row.season_rank }}</td>
+        <td class="season">{{ row.season_record }}</td>
+        <td>
+          <div class="chips">
+            {% for chip in row.form_chips %}
+            <div class="chip {{ chip.css }}">
+              <span class="wk">W{{ chip.week }}</span>
+              <span class="rec">{{ chip.record }}</span>
+            </div>
+            {% endfor %}
+          </div>
+        </td>
+        <td class="form-total">{{ row.form_totals }}</td>
+        <td class="trend {{ row.trend }}">{{ row.trend_label }}</td>
+        <td class="sos-cell">
+          <div class="sos-top">
+            <span>{{ row.sos_pct }}</span>
+            <span class="hard">#{{ row.sos_rank }} hardest</span>
+          </div>
+          <div class="sos-track"><div class="sos-fill" style="width: {{ row.sos_bar_pct }}%"></div></div>
+          <div class="sos-note">vs {{ row.opponents_note }}</div>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="note">
+    Form chips: green = 6+ category wins that week, yellow = 4–5, red = ≤3.
+    SOS = average opponent category win% through each week faced (higher = tougher slate).
+    Rows sorted by recent form.
+  </div>
+</body>
+</html>

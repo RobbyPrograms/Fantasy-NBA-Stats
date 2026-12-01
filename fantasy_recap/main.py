@@ -36,6 +36,8 @@ from fantasy_recap.records import (
     update_records_from_history,
     week_record_flags,
 )
+from fantasy_recap.form_sos import build_form_sos
+from fantasy_recap.heatmap import build_heatmap
 from fantasy_recap.insights import build_insights
 from fantasy_recap.render import write_week_images
 from fantasy_recap.standings import build_standings, validate_through_week3
@@ -204,12 +206,26 @@ def run_recap(
         )
 
     insights = build_insights(history, period, owner_map=owners)
-    results_png, standings_png, pulse_png = write_week_images(
-        period, winners, losers, records_rows, standings, insights, OUT_DIR
+    heatmap = build_heatmap(history, period, owner_map=owners)
+    form_sos = build_form_sos(history, period, owner_map=owners)
+    results_png, standings_png, pulse_png, heatmap_png, form_sos_png = (
+        write_week_images(
+            period,
+            winners,
+            losers,
+            records_rows,
+            standings,
+            insights,
+            heatmap,
+            form_sos,
+            OUT_DIR,
+        )
     )
     print(f"[render] {results_png}")
     print(f"[render] {standings_png}")
     print(f"[render] {pulse_png}")
+    print(f"[render] {heatmap_png}")
+    print(f"[render] {form_sos_png}")
 
     body = plain_text_summary(period, winners, losers, standings)
     print("\n" + body)
@@ -222,7 +238,13 @@ def run_recap(
         settings,
         period=period,
         body_text=body,
-        image_paths=[results_png, standings_png, pulse_png],
+        image_paths=[
+            results_png,
+            standings_png,
+            pulse_png,
+            heatmap_png,
+            form_sos_png,
+        ],
     )
     print(f"[email] Sent Week {period} Fantasy Recap to {settings.email_to}")
     send_ntfy(

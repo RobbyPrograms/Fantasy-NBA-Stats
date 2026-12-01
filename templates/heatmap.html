@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Week {{ data.period }} Category Heatmap</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 28px 34px;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f7f5;
+      color: #111;
+      width: 1100px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: #555;
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      table-layout: fixed;
+    }
+    th, td {
+      border: 1.5px solid #222;
+      padding: 7px 6px;
+      text-align: center;
+      font-size: 12px;
+      vertical-align: middle;
+    }
+    th {
+      background: #111;
+      color: #fff;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 11px;
+      letter-spacing: 0.3px;
+    }
+    th.team-col, td.team-cell {
+      text-align: left;
+      width: 220px;
+    }
+    th.rec-col, td.rec {
+      width: 64px;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .team-name { font-weight: 700; font-size: 13px; line-height: 1.2; }
+    .owner { font-size: 11px; color: #555; font-weight: 500; margin-top: 2px; }
+    .vs {
+      font-size: 10px;
+      color: #777;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    td.cell {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.2px;
+    }
+    td.cell .val {
+      display: block;
+      margin-top: 2px;
+      font-size: 10px;
+      font-weight: 600;
+      opacity: 0.9;
+    }
+    td.win { background: #c8e6c9; color: #1b5e20; }
+    td.loss { background: #ffcdd2; color: #b71c1c; }
+    td.tie { background: #fff59d; color: #6d4c00; }
+    td.unknown { background: #eee; color: #666; }
+    .legend {
+      margin-top: 12px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      font-size: 12px;
+    }
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .chip {
+      width: 16px;
+      height: 16px;
+      border: 1px solid #222;
+      display: inline-block;
+    }
+    .chip.win { background: #c8e6c9; }
+    .chip.loss { background: #ffcdd2; }
+    .chip.tie { background: #fff59d; }
+    .note {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 11px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <h1>Week {{ data.period }} Category Heatmap</h1>
+  <div class="subtitle">Every team’s W / L / T across all 9 categories (with the weekly value)</div>
+
+  <table>
+    <thead>
+      <tr>
+        <th class="team-col">Team</th>
+        <th class="rec-col">W-L-T</th>
+        {% for cat in data.categories %}
+        <th>{{ cat }}</th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in data.rows %}
+      <tr>
+        <td class="team-cell">
+          <div class="team-name">{{ row.team }}</div>
+          {% if row.owner %}<div class="owner">{{ row.owner }}</div>{% endif %}
+          {% if row.opponent %}<div class="vs">vs {{ row.opponent }}</div>{% endif %}
+        </td>
+        <td class="rec">{{ row.week_record }}</td>
+        {% for cell in row.cells %}
+        <td class="cell {{ cell.css }}">
+          {{ cell.result }}
+          {% if cell.value %}<span class="val">{{ cell.value }}</span>{% endif %}
+        </td>
+        {% endfor %}
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <div class="legend">
+    <span><i class="chip win"></i> Win</span>
+    <span><i class="chip loss"></i> Loss</span>
+    <span><i class="chip tie"></i> Tie</span>
+  </div>
+  <div class="note">Rows ordered by season category wins. Values are that week’s totals (TO inverted for W/L).</div>
+</body>
+</html>

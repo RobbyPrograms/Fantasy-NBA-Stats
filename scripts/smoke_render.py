@@ -8,6 +8,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from fantasy_recap.form_sos import build_form_sos  # noqa: E402
+from fantasy_recap.heatmap import build_heatmap  # noqa: E402
 from fantasy_recap.insights import build_insights  # noqa: E402
 from fantasy_recap.records import RecordBook, RecordEntry  # noqa: E402
 from fantasy_recap.render import write_week_images  # noqa: E402
@@ -55,34 +57,60 @@ def main() -> int:
         StandingRow(1, "Kessler and Co.", 18, 9, 0, None, owner="Doug Snell", display_team="Kessler and Co. (Doug Snell)"),
         StandingRow(2, "Generator Baby", 16, 10, 1, 1, owner="Marcus", display_team="Generator Baby (Marcus)"),
     ]
+    cats = ["FG%", "FT%", "3PM", "REB", "AST", "STL", "BLK", "TO", "PTS"]
+
+    def team_payload(owner: str, opponent: str, wlt: tuple[int, int, int], pattern: str) -> dict:
+        results = {cat: pattern[i] for i, cat in enumerate(cats)}
+        stats = {
+            "FG%": 0.45,
+            "FT%": 0.8,
+            "3PM": 50,
+            "REB": 200,
+            "AST": 100,
+            "STL": 30,
+            "BLK": 20,
+            "TO": 60,
+            "PTS": 600,
+        }
+        return {
+            "owner": owner,
+            "opponent": opponent,
+            "category_record": {"w": wlt[0], "l": wlt[1], "t": wlt[2]},
+            "results": results,
+            "stats": stats,
+        }
+
     history = {
         "periods": {
             "1": {
                 "teams": {
-                    "Kessler and Co.": {"category_record": {"w": 7, "l": 2, "t": 0}, "owner": "Doug Snell", "stats": {}},
-                    "Generator Baby": {"category_record": {"w": 5, "l": 4, "t": 0}, "owner": "Marcus", "stats": {}},
+                    "Kessler and Co.": team_payload("Doug Snell", "Generator Baby", (7, 2, 0), "WWLWWLWLW"),
+                    "Generator Baby": team_payload("Marcus", "Kessler and Co.", (2, 7, 0), "LLWLLWLWL"),
                 }
             },
             "2": {
                 "teams": {
-                    "Kessler and Co.": {"category_record": {"w": 6, "l": 3, "t": 0}, "owner": "Doug Snell", "stats": {}},
-                    "Generator Baby": {"category_record": {"w": 6, "l": 2, "t": 1}, "owner": "Marcus", "stats": {}},
+                    "Kessler and Co.": team_payload("Doug Snell", "Generator Baby", (6, 3, 0), "WLWWLWLWW"),
+                    "Generator Baby": team_payload("Marcus", "Kessler and Co.", (6, 2, 1), "LWLWLWTLW"),
                 }
             },
             "3": {
                 "teams": {
-                    "Kessler and Co.": {"category_record": {"w": 5, "l": 4, "t": 0}, "owner": "Doug Snell", "stats": {}},
-                    "Generator Baby": {"category_record": {"w": 5, "l": 4, "t": 0}, "owner": "Marcus", "stats": {}},
+                    "Kessler and Co.": team_payload("Doug Snell", "Generator Baby", (5, 4, 0), "WWLLWLWLW"),
+                    "Generator Baby": team_payload("Marcus", "Kessler and Co.", (5, 4, 0), "LLWWLWLWL"),
                 }
             },
         }
     }
     insights = build_insights(history, 3)
+    heatmap = build_heatmap(history, 3)
+    form_sos = build_form_sos(history, 3)
     out = ROOT / "out"
-    r, s, p = write_week_images(3, winners, losers, records, standings, insights, out)
-    print(f"Wrote {r}")
-    print(f"Wrote {s}")
-    print(f"Wrote {p}")
+    paths = write_week_images(
+        3, winners, losers, records, standings, insights, heatmap, form_sos, out
+    )
+    for path in paths:
+        print(f"Wrote {path}")
     return 0
 
 
