@@ -95,12 +95,14 @@ def ingest_period(
             "stats": home_vals,
             "results": home_res,
             "opponent": away_name,
+            "owner": client.owner_name(box.home_team),
             "category_record": {"w": hw, "l": hl, "t": ht},
         }
         teams[away_name] = {
             "stats": away_vals,
             "results": away_res,
             "opponent": home_name,
+            "owner": client.owner_name(box.away_team),
             "category_record": {"w": aw, "l": al, "t": at},
         }
         matchups.append(

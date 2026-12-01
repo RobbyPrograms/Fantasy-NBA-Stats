@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any, Literal
 
 from fantasy_recap.config import TIEBREAKER, VALIDATION_THROUGH_3
+from fantasy_recap.display import lookup_owner, with_owner
 
 
 @dataclass(frozen=True)
@@ -17,6 +18,8 @@ class StandingRow:
     ties: int
     movement: int | None  # None => week 1 / no previous (show dash)
     previous_rank: int | None = None
+    owner: str = ""
+    display_team: str = ""
 
 
 def recompute_records_through(
@@ -112,14 +115,23 @@ def build_standings(
     period: int,
     *,
     tiebreaker: Literal["wins_losses_prev_rank", "wins_losses_only"] = TIEBREAKER,
+    owner_map: dict[str, str] | None = None,
 ) -> list[StandingRow]:
     records = recompute_records_through(history, period)
     previous_ranks: dict[str, int] = {}
     if period > 1:
         prev_rows = build_standings(
-            history, period - 1, tiebreaker=tiebreaker
+            history,
+            period - 1,
+            tiebreaker=tiebreaker,
+            owner_map=owner_map,
         )
         previous_ranks = {row.team: row.rank for row in prev_rows}
+
+    # Prefer owner stored on this period's history entry.
+    period_teams = (history.get("periods", {}).get(str(period), {}) or {}).get(
+        "teams", {}
+    )
 
     ordered = rank_teams(records, previous_ranks=previous_ranks, tiebreaker=tiebreaker)
     ranks = competition_ranks(ordered, records)
@@ -134,6 +146,8 @@ def build_standings(
             # Positive = moved up (previous rank 5 -> current 3 => +2).
             movement = prev - rank
         r = records[team]
+        stored = (period_teams.get(team) or {}).get("owner")
+        owner = lookup_owner(team, owner_map=owner_map, stored_owner=stored)
         rows.append(
             StandingRow(
                 rank=rank,
@@ -143,6 +157,8 @@ def build_standings(
                 ties=r["t"],
                 movement=movement,
                 previous_rank=prev,
+                owner=owner,
+                display_team=with_owner(team, owner),
             )
         )
     return rows

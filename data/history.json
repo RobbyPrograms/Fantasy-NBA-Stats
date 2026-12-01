@@ -42,6 +42,7 @@
             "w": 5
           },
           "opponent": "Funky HeadHunters",
+          "owner": "Connor Ferrari",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -72,6 +73,7 @@
             "w": 7
           },
           "opponent": "Jok-a-Cola",
+          "owner": "Jack Drennen",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -102,6 +104,7 @@
             "w": 4
           },
           "opponent": "Maxey Pad",
+          "owner": "Ashley Snell",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -132,6 +135,7 @@
             "w": 4
           },
           "opponent": "Big honey",
+          "owner": "Jared Rolison",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -162,6 +166,7 @@
             "w": 2
           },
           "opponent": "Bouncing Balls on Faces",
+          "owner": "Robert Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -192,6 +197,7 @@
             "w": 3
           },
           "opponent": "Pee-yew! whats that snell",
+          "owner": "Doug Snell",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -222,6 +228,7 @@
             "w": 5
           },
           "opponent": "Eight Legs, No Rings",
+          "owner": "Jacob Rolison",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -252,6 +259,7 @@
             "w": 5
           },
           "opponent": "Skinny Winkler",
+          "owner": "Jimbo Drennen",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -282,6 +290,7 @@
             "w": 6
           },
           "opponent": "Kessler and Co.",
+          "owner": "Marcus Zamora",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -312,6 +321,7 @@
             "w": 4
           },
           "opponent": "OG",
+          "owner": "Tom Rolison",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -374,6 +384,7 @@
             "w": 8
           },
           "opponent": "Bouncing Balls on Faces",
+          "owner": "Connor Ferrari",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -404,6 +415,7 @@
             "w": 1
           },
           "opponent": "Big honey",
+          "owner": "Jack Drennen",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -434,6 +446,7 @@
             "w": 6
           },
           "opponent": "Skinny Winkler",
+          "owner": "Ashley Snell",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -464,6 +477,7 @@
             "w": 3
           },
           "opponent": "Maxey Pad",
+          "owner": "Jared Rolison",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -494,6 +508,7 @@
             "w": 2
           },
           "opponent": "Kessler and Co.",
+          "owner": "Robert Rolison",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -524,6 +539,7 @@
             "w": 7
           },
           "opponent": "Jok-a-Cola",
+          "owner": "Doug Snell",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -554,6 +570,7 @@
             "w": 6
           },
           "opponent": "Funky HeadHunters",
+          "owner": "Jacob Rolison",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -584,6 +601,7 @@
             "w": 5
           },
           "opponent": "Pee-yew! whats that snell",
+          "owner": "Jimbo Drennen",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -614,6 +632,7 @@
             "w": 4
           },
           "opponent": "OG",
+          "owner": "Marcus Zamora",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -644,6 +663,7 @@
             "w": 3
           },
           "opponent": "Eight Legs, No Rings",
+          "owner": "Tom Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -706,6 +726,7 @@
             "w": 1
           },
           "opponent": "Kessler and Co.",
+          "owner": "Connor Ferrari",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -736,6 +757,7 @@
             "w": 6
           },
           "opponent": "Maxey Pad",
+          "owner": "Jack Drennen",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -766,6 +788,7 @@
             "w": 4
           },
           "opponent": "Funky HeadHunters",
+          "owner": "Ashley Snell",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -796,6 +819,7 @@
             "w": 5
           },
           "opponent": "Eight Legs, No Rings",
+          "owner": "Jared Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -826,6 +850,7 @@
             "w": 6
           },
           "opponent": "OG",
+          "owner": "Robert Rolison",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -856,6 +881,7 @@
             "w": 8
           },
           "opponent": "Big honey",
+          "owner": "Doug Snell",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -886,6 +912,7 @@
             "w": 3
           },
           "opponent": "Bouncing Balls on Faces",
+          "owner": "Jacob Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -916,6 +943,7 @@
             "w": 3
           },
           "opponent": "Jok-a-Cola",
+          "owner": "Jimbo Drennen",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -946,6 +974,7 @@
             "w": 6
           },
           "opponent": "Skinny Winkler",
+          "owner": "Marcus Zamora",
           "results": {
             "3PM": "W",
             "AST": "T",
@@ -976,6 +1005,7 @@
             "w": 2
           },
           "opponent": "Pee-yew! whats that snell",
+          "owner": "Tom Rolison",
           "results": {
             "3PM": "L",
             "AST": "T",
@@ -1038,6 +1068,7 @@
             "w": 3
           },
           "opponent": "OG",
+          "owner": "Connor Ferrari",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1068,6 +1099,7 @@
             "w": 4
           },
           "opponent": "Eight Legs, No Rings",
+          "owner": "Jack Drennen",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1098,6 +1130,7 @@
             "w": 5
           },
           "opponent": "Bouncing Balls on Faces",
+          "owner": "Ashley Snell",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1128,6 +1161,7 @@
             "w": 3
           },
           "opponent": "Skinny Winkler",
+          "owner": "Jared Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1158,6 +1192,7 @@
             "w": 4
           },
           "opponent": "Pee-yew! whats that snell",
+          "owner": "Robert Rolison",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -1188,6 +1223,7 @@
             "w": 7
           },
           "opponent": "Maxey Pad",
+          "owner": "Doug Snell",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -1218,6 +1254,7 @@
             "w": 2
           },
           "opponent": "Kessler and Co.",
+          "owner": "Jacob Rolison",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -1248,6 +1285,7 @@
             "w": 6
           },
           "opponent": "Big honey",
+          "owner": "Jimbo Drennen",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1278,6 +1316,7 @@
             "w": 5
           },
           "opponent": "Jok-a-Cola",
+          "owner": "Marcus Zamora",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -1308,6 +1347,7 @@
             "w": 6
           },
           "opponent": "Funky HeadHunters",
+          "owner": "Tom Rolison",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1370,6 +1410,7 @@
             "w": 4
           },
           "opponent": "Pee-yew! whats that snell",
+          "owner": "Connor Ferrari",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -1400,6 +1441,7 @@
             "w": 4
           },
           "opponent": "Funky HeadHunters",
+          "owner": "Jack Drennen",
           "results": {
             "3PM": "T",
             "AST": "L",
@@ -1430,6 +1472,7 @@
             "w": 3
           },
           "opponent": "Kessler and Co.",
+          "owner": "Ashley Snell",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -1460,6 +1503,7 @@
             "w": 4
           },
           "opponent": "Bouncing Balls on Faces",
+          "owner": "Jared Rolison",
           "results": {
             "3PM": "T",
             "AST": "W",
@@ -1490,6 +1534,7 @@
             "w": 5
           },
           "opponent": "Skinny Winkler",
+          "owner": "Robert Rolison",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -1520,6 +1565,7 @@
             "w": 6
           },
           "opponent": "Eight Legs, No Rings",
+          "owner": "Doug Snell",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -1550,6 +1596,7 @@
             "w": 5
           },
           "opponent": "OG",
+          "owner": "Jacob Rolison",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1580,6 +1627,7 @@
             "w": 3
           },
           "opponent": "Maxey Pad",
+          "owner": "Jimbo Drennen",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1610,6 +1658,7 @@
             "w": 5
           },
           "opponent": "Big honey",
+          "owner": "Marcus Zamora",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -1640,6 +1689,7 @@
             "w": 4
           },
           "opponent": "Jok-a-Cola",
+          "owner": "Tom Rolison",
           "results": {
             "3PM": "L",
             "AST": "W",
@@ -1702,6 +1752,7 @@
             "w": 7
           },
           "opponent": "Jok-a-Cola",
+          "owner": "Connor Ferrari",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1732,6 +1783,7 @@
             "w": 5
           },
           "opponent": "Skinny Winkler",
+          "owner": "Jack Drennen",
           "results": {
             "3PM": "W",
             "AST": "L",
@@ -1762,6 +1814,7 @@
             "w": 7
           },
           "opponent": "OG",
+          "owner": "Ashley Snell",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1792,6 +1845,7 @@
             "w": 2
           },
           "opponent": "Kessler and Co.",
+          "owner": "Jared Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1822,6 +1876,7 @@
             "w": 2
           },
           "opponent": "Big honey",
+          "owner": "Robert Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1852,6 +1907,7 @@
             "w": 7
           },
           "opponent": "Funky HeadHunters",
+          "owner": "Doug Snell",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1882,6 +1938,7 @@
             "w": 3
           },
           "opponent": "Pee-yew! whats that snell",
+          "owner": "Jacob Rolison",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1912,6 +1969,7 @@
             "w": 2
           },
           "opponent": "Eight Legs, No Rings",
+          "owner": "Jimbo Drennen",
           "results": {
             "3PM": "L",
             "AST": "L",
@@ -1942,6 +2000,7 @@
             "w": 6
           },
           "opponent": "Maxey Pad",
+          "owner": "Marcus Zamora",
           "results": {
             "3PM": "W",
             "AST": "W",
@@ -1972,6 +2031,7 @@
             "w": 4
           },
           "opponent": "Bouncing Balls on Faces",
+          "owner": "Tom Rolison",
           "results": {
             "3PM": "L",
             "AST": "W",

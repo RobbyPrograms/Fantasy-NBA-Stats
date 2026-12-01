@@ -23,18 +23,45 @@ class EspnClient:
 
     def team_name(self, team: Any) -> str:
         """Use ESPN team names exactly as returned by the API."""
+        return self._resolve_team(team).team_name.strip()
+
+    def owner_name(self, team: Any) -> str:
+        """Manager real name from ESPN owners list (stable when team names change)."""
+        resolved = self._resolve_team(team)
+        owners = getattr(resolved, "owners", None) or []
+        if not owners:
+            return ""
+        owner = owners[0] or {}
+        first = str(owner.get("firstName") or "").strip()
+        last = str(owner.get("lastName") or "").strip()
+        full = " ".join(p for p in (first, last) if p)
+        return full
+
+    def display_name(self, team: Any) -> str:
+        """Team name with owner, e.g. 'Maxey Pad (Jacob Rolison)'."""
+        name = self.team_name(team)
+        owner = self.owner_name(team)
+        return f"{name} ({owner})" if owner else name
+
+    def owner_map(self) -> dict[str, str]:
+        """Map current ESPN team_name -> owner full name."""
+        mapping: dict[str, str] = {}
+        for team in self.league.teams:
+            mapping[self.team_name(team)] = self.owner_name(team)
+        return mapping
+
+    def _resolve_team(self, team: Any) -> Any:
         if team is None or team == 0:
             raise ValueError("Missing team on box score (bye?).")
         if isinstance(team, int):
             resolved = self.league.get_team_data(team)
             if resolved is None:
                 raise ValueError(f"Unknown team_id={team}")
-            team = resolved
+            return resolved
         name = getattr(team, "team_name", None)
         if not name:
             raise ValueError(f"Team object missing team_name: {team!r}")
-        # ESPN sometimes returns trailing whitespace on team_name.
-        return str(name).strip()
+        return team
 
     def matchup_period_scoring_ids(self, period: int) -> list[int]:
         """Return scoring-period IDs for a matchup period from ESPN mappings."""

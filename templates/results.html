@@ -90,7 +90,7 @@
       <tr>
         <td class="cat">{{ row.category }}</td>
         <td>
-          {{ row.teams | join(', ') }}
+          {{ row.teams_label }}
           {% if row.new_record %}<span class="badge">NEW RECORD</span>{% endif %}
           {% if row.tied_record and not row.new_record %}<span class="badge">TIED RECORD</span>{% endif %}
         </td>
@@ -109,7 +109,7 @@
       {% for row in losers %}
       <tr>
         <td class="cat">{{ row.category }}</td>
-        <td>{{ row.teams | join(', ') }}</td>
+        <td>{{ row.teams_label }}</td>
         <td class="score">{{ row.display_value }}</td>
       </tr>
       {% endfor %}

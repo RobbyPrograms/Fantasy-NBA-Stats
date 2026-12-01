@@ -49,6 +49,13 @@
     }
     td.rank { text-align: center; width: 56px; font-weight: 700; }
     td.team { font-weight: 600; }
+    td.team .team-name { line-height: 1.2; }
+    td.team .owner {
+      margin-top: 2px;
+      font-size: 12px;
+      font-weight: 500;
+      color: #555;
+    }
     .up { background: #c8e6c9; color: #1b5e20; font-weight: 700; text-align: center; }
     .down { background: #ffcdd2; color: #b71c1c; font-weight: 700; text-align: center; }
     .flat { text-align: center; font-weight: 600; }
@@ -77,7 +84,10 @@
       {% for row in standings %}
       <tr>
         <td class="rank">{{ row.rank }}</td>
-        <td class="team">{{ row.team }}</td>
+        <td class="team">
+          <div class="team-name">{{ row.team }}</div>
+          {% if row.owner %}<div class="owner">{{ row.owner }}</div>{% endif %}
+        </td>
         <td class="num">{{ row.wins }}</td>
         <td class="num">{{ row.losses }}</td>
         <td class="num">{{ row.ties }}</td>

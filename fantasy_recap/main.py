@@ -184,17 +184,23 @@ def run_recap(
     update_records_from_history(book, prior)
     period_teams = history["periods"][str(period)]["teams"]
     flags = week_record_flags(book, period_teams)
-    winners, losers, _ = build_winners_losers(period_teams, book)
+    owners = client.owner_map()
+    winners, losers, _ = build_winners_losers(
+        period_teams, book, owner_map=owners
+    )
     book_after = apply_week_to_book(book, period_teams)
-    records_rows = build_all_time_rows(book_after, flags)
+    records_rows = build_all_time_rows(book_after, flags, owner_map=owners)
 
-    standings = build_standings(history, period)
+    standings = build_standings(history, period, owner_map=owners)
     print("\n=== Standings ===")
     for row in standings:
         mov = "-" if row.movement is None else (
             f"+{row.movement}" if row.movement > 0 else str(row.movement)
         )
-        print(f"  {row.rank:2d}. {row.team}: {row.wins}-{row.losses}-{row.ties} ({mov})")
+        print(
+            f"  {row.rank:2d}. {row.display_team}: "
+            f"{row.wins}-{row.losses}-{row.ties} ({mov})"
+        )
 
     results_png, standings_png = write_week_images(
         period, winners, losers, records_rows, standings, OUT_DIR
