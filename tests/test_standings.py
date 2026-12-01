@@ -140,3 +140,58 @@ def test_identical_records_share_competition_rank():
     assert by["C"].rank == 3
     assert by["D"].rank == 3
     assert by["E"].rank == 5
+
+
+def test_h2h_tiebreaker_puts_matchup_winner_ahead():
+    """Equal W-L-T: team that won the head-to-head ranks higher (seed order)."""
+    history = {
+        "periods": {
+            "1": {
+                **_period(
+                    {
+                        "Maxey Pad": (4, 5, 0),
+                        "OG": (4, 5, 0),
+                        "Other": (9, 0, 0),
+                    },
+                    1,
+                ),
+                "matchups": [
+                    {
+                        "home": "OG",
+                        "away": "Maxey Pad",
+                        "winner": "AWAY",
+                    }
+                ],
+            },
+            "2": {
+                **_period(
+                    {
+                        "Maxey Pad": (5, 4, 0),
+                        "OG": (5, 4, 0),
+                        "Other": (3, 6, 0),
+                    },
+                    2,
+                ),
+                "matchups": [
+                    {
+                        "home": "Maxey Pad",
+                        "away": "Other",
+                        "winner": "HOME",
+                    },
+                    {
+                        "home": "OG",
+                        "away": "Other",
+                        "winner": "HOME",
+                    },
+                ],
+            },
+        }
+    }
+    # Through week 2 both Maxey and OG are 9-9-0; Maxey won week-1 H2H.
+    rows = build_standings(history, 2, tiebreaker="h2h_record")
+    names = [r.team for r in rows]
+    assert names.index("Maxey Pad") < names.index("OG")
+    assert names[0] == "Other"  # 12-6
+    by = {r.team: r for r in rows}
+    assert by["Maxey Pad"].wins == by["OG"].wins == 9
+    assert by["Maxey Pad"].rank == by["OG"].rank  # still competition-tied

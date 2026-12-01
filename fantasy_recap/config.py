@@ -34,13 +34,14 @@ PERCENT_CATEGORIES = frozenset({"FG%", "FT%"})
 INVERTED_CATEGORIES = frozenset({"TO"})
 
 # ---------------------------------------------------------------------------
-# Standings tiebreaker — CONFIRM with league commissioner.
-# Default: category wins desc, then fewer losses, then previous week's rank.
-# Options: "wins_losses_prev_rank" | "wins_losses_only"
+# Standings / seed order among equal W-L-T.
+# League playoffSeedingRule is H2H_RECORD — head-to-head matchup winner ranks
+# higher (e.g. Maxey Pad beat OG in week 5 → Maxey is the 6-seed).
+# Options: "h2h_record" | "wins_losses_prev_rank" | "wins_losses_only"
 # ---------------------------------------------------------------------------
-TIEBREAKER: Literal["wins_losses_prev_rank", "wins_losses_only"] = (
-    "wins_losses_prev_rank"
-)
+TIEBREAKER: Literal[
+    "h2h_record", "wins_losses_prev_rank", "wins_losses_only"
+] = "h2h_record"
 
 # Expected standings through week 3 (category W-L-T) for --through validation.
 # Use current ESPN names. "Pee-yew!..." was formerly "Generator Baby".

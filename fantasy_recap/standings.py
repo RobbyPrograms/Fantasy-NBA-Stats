@@ -8,6 +8,8 @@ from typing import Any, Literal
 from fantasy_recap.config import TIEBREAKER, VALIDATION_THROUGH_3
 from fantasy_recap.display import lookup_owner, with_owner
 
+Tiebreaker = Literal["h2h_record", "wins_losses_prev_rank", "wins_losses_only"]
+
 
 @dataclass(frozen=True)
 class StandingRow:
@@ -47,33 +49,119 @@ def recompute_records_through(
     return records
 
 
+def h2h_records_through(
+    history: dict[str, Any], through_period: int
+) -> dict[str, dict[str, int]]:
+    """
+    Head-to-head matchup wins/losses through ``through_period``.
+
+    Uses stored matchup winners (HOME/AWAY). Unresolved matchups are ignored.
+    """
+    h2h: dict[str, dict[str, int]] = {}
+    periods = history.get("periods", {})
+    for period in range(1, through_period + 1):
+        entry = periods.get(str(period))
+        if entry is None:
+            continue
+        for matchup in entry.get("matchups") or []:
+            home = matchup.get("home")
+            away = matchup.get("away")
+            winner = str(matchup.get("winner") or "").upper()
+            if not home or not away:
+                continue
+            h2h.setdefault(home, {"w": 0, "l": 0})
+            h2h.setdefault(away, {"w": 0, "l": 0})
+            if winner == "HOME":
+                h2h[home]["w"] += 1
+                h2h[away]["l"] += 1
+            elif winner == "AWAY":
+                h2h[away]["w"] += 1
+                h2h[home]["l"] += 1
+    return h2h
+
+
+def h2h_among(
+    history: dict[str, Any],
+    through_period: int,
+    teams: set[str],
+) -> dict[str, dict[str, int]]:
+    """H2H W/L counting only matchups where both sides are in ``teams``."""
+    h2h: dict[str, dict[str, int]] = {t: {"w": 0, "l": 0} for t in teams}
+    periods = history.get("periods", {})
+    for period in range(1, through_period + 1):
+        entry = periods.get(str(period))
+        if entry is None:
+            continue
+        for matchup in entry.get("matchups") or []:
+            home = matchup.get("home")
+            away = matchup.get("away")
+            if home not in teams or away not in teams:
+                continue
+            winner = str(matchup.get("winner") or "").upper()
+            if winner == "HOME":
+                h2h[home]["w"] += 1
+                h2h[away]["l"] += 1
+            elif winner == "AWAY":
+                h2h[away]["w"] += 1
+                h2h[home]["l"] += 1
+    return h2h
+
+
 def rank_teams(
     records: dict[str, dict[str, int]],
     *,
     previous_ranks: dict[str, int] | None = None,
-    tiebreaker: Literal["wins_losses_prev_rank", "wins_losses_only"] = TIEBREAKER,
+    history: dict[str, Any] | None = None,
+    through_period: int | None = None,
+    tiebreaker: Tiebreaker = TIEBREAKER,
 ) -> list[str]:
     """
     Return team names sorted best → worst.
 
-    Default tiebreaker (CONFIRM WITH LEAGUE):
+    Tie order:
       1) more category wins
       2) fewer category losses
-      3) better (lower) previous week's rank
+      3) h2h_record: better head-to-head among equal W-L-T (league seed rule)
+         wins_losses_prev_rank: better previous week's rank
+      4) name
     """
     previous_ranks = previous_ranks or {}
 
-    def sort_key(team: str) -> tuple:
+    def base_key(team: str) -> tuple[int, int]:
         r = records[team]
-        wins = r["w"]
-        losses = r["l"]
-        # Sort ascending with negated wins so higher wins come first.
-        if tiebreaker == "wins_losses_prev_rank":
-            prev = previous_ranks.get(team, 10**6)
-            return (-wins, losses, prev, team.lower())
-        return (-wins, losses, team.lower())
+        return (-r["w"], r["l"])
 
-    return sorted(records.keys(), key=sort_key)
+    if tiebreaker != "h2h_record" or history is None or through_period is None:
+        def sort_key(team: str) -> tuple:
+            wins_key = base_key(team)
+            if tiebreaker == "wins_losses_prev_rank":
+                prev = previous_ranks.get(team, 10**6)
+                return (*wins_key, prev, team.lower())
+            return (*wins_key, team.lower())
+
+        return sorted(records.keys(), key=sort_key)
+
+    # Group equal W-L-T, break each group with intra-group H2H, then prev rank.
+    groups: dict[tuple[int, int, int], list[str]] = {}
+    for team, rec in records.items():
+        key = (rec["w"], rec["l"], rec["t"])
+        groups.setdefault(key, []).append(team)
+
+    ordered: list[str] = []
+    for key in sorted(groups.keys(), key=lambda k: (-k[0], k[1], -k[2])):
+        group = groups[key]
+        if len(group) == 1:
+            ordered.append(group[0])
+            continue
+        intra = h2h_among(history, through_period, set(group))
+
+        def group_key(team: str) -> tuple:
+            h = intra.get(team, {"w": 0, "l": 0})
+            prev = previous_ranks.get(team, 10**6)
+            return (-h["w"], h["l"], prev, team.lower())
+
+        ordered.extend(sorted(group, key=group_key))
+    return ordered
 
 
 def competition_ranks(
@@ -114,7 +202,7 @@ def build_standings(
     history: dict[str, Any],
     period: int,
     *,
-    tiebreaker: Literal["wins_losses_prev_rank", "wins_losses_only"] = TIEBREAKER,
+    tiebreaker: Tiebreaker = TIEBREAKER,
     owner_map: dict[str, str] | None = None,
 ) -> list[StandingRow]:
     records = recompute_records_through(history, period)
@@ -133,7 +221,13 @@ def build_standings(
         "teams", {}
     )
 
-    ordered = rank_teams(records, previous_ranks=previous_ranks, tiebreaker=tiebreaker)
+    ordered = rank_teams(
+        records,
+        previous_ranks=previous_ranks,
+        history=history,
+        through_period=period,
+        tiebreaker=tiebreaker,
+    )
     ranks = competition_ranks(ordered, records)
     rows: list[StandingRow] = []
     for team in ordered:
