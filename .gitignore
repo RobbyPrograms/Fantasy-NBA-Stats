@@ -13,6 +13,10 @@ venv/
 .ruff_cache/
 out/
 *.png
+# Sample images embedded in README.md are tracked intentionally.
+!docs/
+!docs/images/
+!docs/images/*.png
 .DS_Store
 Thumbs.db
 .idea/
