@@ -234,7 +234,7 @@ New runs **backfill all completed periods** into `data/history.json` first, so a
 
 The workflow in [`.github/workflows/weekly.yml`](.github/workflows/weekly.yml) runs the whole pipeline unattended:
 
-- **Schedule:** Mondays at `13:00 UTC` (≈ 6 AM Mountain in winter / 7 AM in daylight time; GitHub may start a few minutes late).
+- **Schedule:** Mondays at `13:17 UTC` (≈ 6:17 AM Mountain in winter / 7:17 AM in daylight time). Manual **Run workflow** only exercises `workflow_dispatch` — it does not prove the cron is firing. Look for Event = `schedule` in the Actions list.
 - **Manual runs:** Actions → **Weekly Fantasy Recap** → **Run workflow**, with optional `period` override and a `dry_run` toggle (images + artifacts, no email).
 - **On success:** the seven PNGs are uploaded as build artifacts and the updated `data/history.json` is committed back to the repo.
 - **On failure:** the recap is *not* sent; a failure email describes the error and the likely fix.
