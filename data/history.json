@@ -18,7 +18,7 @@
           "winner": "HOME"
         },
         {
-          "away": "Pee-yew! whats that snell",
+          "away": "Blacky Chan",
           "home": "Kessler and Co.",
           "winner": "AWAY"
         },
@@ -64,6 +64,37 @@
             "REB": 207.0,
             "STL": 41.0,
             "TO": 82.0
+          }
+        },
+        "Blacky Chan": {
+          "category_record": {
+            "l": 3,
+            "t": 0,
+            "w": 6
+          },
+          "opponent": "Kessler and Co.",
+          "owner": "Marcus Zamora",
+          "results": {
+            "3PM": "W",
+            "AST": "W",
+            "BLK": "W",
+            "FG%": "L",
+            "FT%": "L",
+            "PTS": "W",
+            "REB": "W",
+            "STL": "W",
+            "TO": "L"
+          },
+          "stats": {
+            "3PM": 59.0,
+            "AST": 146.0,
+            "BLK": 34.0,
+            "FG%": 0.47806005,
+            "FT%": 0.73134328,
+            "PTS": 620.0,
+            "REB": 250.0,
+            "STL": 43.0,
+            "TO": 99.0
           }
         },
         "Bouncing Balls on Faces": {
@@ -196,7 +227,7 @@
             "t": 0,
             "w": 3
           },
-          "opponent": "Pee-yew! whats that snell",
+          "opponent": "Blacky Chan",
           "owner": "Doug Snell",
           "results": {
             "3PM": "L",
@@ -283,37 +314,6 @@
             "TO": 85.0
           }
         },
-        "Pee-yew! whats that snell": {
-          "category_record": {
-            "l": 3,
-            "t": 0,
-            "w": 6
-          },
-          "opponent": "Kessler and Co.",
-          "owner": "Marcus Zamora",
-          "results": {
-            "3PM": "W",
-            "AST": "W",
-            "BLK": "W",
-            "FG%": "L",
-            "FT%": "L",
-            "PTS": "W",
-            "REB": "W",
-            "STL": "W",
-            "TO": "L"
-          },
-          "stats": {
-            "3PM": 59.0,
-            "AST": 146.0,
-            "BLK": 34.0,
-            "FG%": 0.47806005,
-            "FT%": 0.73134328,
-            "PTS": 620.0,
-            "REB": 250.0,
-            "STL": 43.0,
-            "TO": 99.0
-          }
-        },
         "Skinny Winkler": {
           "category_record": {
             "l": 5,
@@ -356,7 +356,7 @@
         },
         {
           "away": "OG",
-          "home": "Pee-yew! whats that snell",
+          "home": "Blacky Chan",
           "winner": "AWAY"
         },
         {
@@ -406,6 +406,37 @@
             "REB": 219.0,
             "STL": 55.0,
             "TO": 92.0
+          }
+        },
+        "Blacky Chan": {
+          "category_record": {
+            "l": 5,
+            "t": 0,
+            "w": 4
+          },
+          "opponent": "OG",
+          "owner": "Marcus Zamora",
+          "results": {
+            "3PM": "L",
+            "AST": "L",
+            "BLK": "W",
+            "FG%": "L",
+            "FT%": "W",
+            "PTS": "L",
+            "REB": "W",
+            "STL": "L",
+            "TO": "W"
+          },
+          "stats": {
+            "3PM": 65.0,
+            "AST": 116.0,
+            "BLK": 29.0,
+            "FG%": 0.44936709,
+            "FT%": 0.88,
+            "PTS": 579.0,
+            "REB": 227.0,
+            "STL": 25.0,
+            "TO": 76.0
           }
         },
         "Bouncing Balls on Faces": {
@@ -600,7 +631,7 @@
             "t": 0,
             "w": 5
           },
-          "opponent": "Pee-yew! whats that snell",
+          "opponent": "Blacky Chan",
           "owner": "Jimbo Drennen",
           "results": {
             "3PM": "W",
@@ -623,37 +654,6 @@
             "REB": 174.0,
             "STL": 39.0,
             "TO": 82.0
-          }
-        },
-        "Pee-yew! whats that snell": {
-          "category_record": {
-            "l": 5,
-            "t": 0,
-            "w": 4
-          },
-          "opponent": "OG",
-          "owner": "Marcus Zamora",
-          "results": {
-            "3PM": "L",
-            "AST": "L",
-            "BLK": "W",
-            "FG%": "L",
-            "FT%": "W",
-            "PTS": "L",
-            "REB": "W",
-            "STL": "L",
-            "TO": "W"
-          },
-          "stats": {
-            "3PM": 65.0,
-            "AST": 116.0,
-            "BLK": 29.0,
-            "FG%": 0.44936709,
-            "FT%": 0.88,
-            "PTS": 579.0,
-            "REB": 227.0,
-            "STL": 25.0,
-            "TO": 76.0
           }
         },
         "Skinny Winkler": {
@@ -693,7 +693,7 @@
       "matchups": [
         {
           "away": "Skinny Winkler",
-          "home": "Pee-yew! whats that snell",
+          "home": "Blacky Chan",
           "winner": "HOME"
         },
         {
@@ -748,6 +748,37 @@
             "REB": 194.0,
             "STL": 44.0,
             "TO": 79.0
+          }
+        },
+        "Blacky Chan": {
+          "category_record": {
+            "l": 2,
+            "t": 1,
+            "w": 6
+          },
+          "opponent": "Skinny Winkler",
+          "owner": "Marcus Zamora",
+          "results": {
+            "3PM": "W",
+            "AST": "T",
+            "BLK": "W",
+            "FG%": "W",
+            "FT%": "L",
+            "PTS": "W",
+            "REB": "W",
+            "STL": "W",
+            "TO": "L"
+          },
+          "stats": {
+            "3PM": 80.0,
+            "AST": 155.0,
+            "BLK": 33.0,
+            "FG%": 0.47644928,
+            "FT%": 0.77837838,
+            "PTS": 750.0,
+            "REB": 277.0,
+            "STL": 45.0,
+            "TO": 90.0
           }
         },
         "Bouncing Balls on Faces": {
@@ -967,44 +998,13 @@
             "TO": 64.0
           }
         },
-        "Pee-yew! whats that snell": {
-          "category_record": {
-            "l": 2,
-            "t": 1,
-            "w": 6
-          },
-          "opponent": "Skinny Winkler",
-          "owner": "Marcus Zamora",
-          "results": {
-            "3PM": "W",
-            "AST": "T",
-            "BLK": "W",
-            "FG%": "W",
-            "FT%": "L",
-            "PTS": "W",
-            "REB": "W",
-            "STL": "W",
-            "TO": "L"
-          },
-          "stats": {
-            "3PM": 80.0,
-            "AST": 155.0,
-            "BLK": 33.0,
-            "FG%": 0.47644928,
-            "FT%": 0.77837838,
-            "PTS": 750.0,
-            "REB": 277.0,
-            "STL": 45.0,
-            "TO": 90.0
-          }
-        },
         "Skinny Winkler": {
           "category_record": {
             "l": 6,
             "t": 1,
             "w": 2
           },
-          "opponent": "Pee-yew! whats that snell",
+          "opponent": "Blacky Chan",
           "owner": "Tom Rolison",
           "results": {
             "3PM": "L",
@@ -1039,7 +1039,7 @@
           "winner": "HOME"
         },
         {
-          "away": "Pee-yew! whats that snell",
+          "away": "Blacky Chan",
           "home": "Jok-a-Cola",
           "winner": "AWAY"
         },
@@ -1090,6 +1090,37 @@
             "REB": 227.0,
             "STL": 35.0,
             "TO": 73.0
+          }
+        },
+        "Blacky Chan": {
+          "category_record": {
+            "l": 4,
+            "t": 0,
+            "w": 5
+          },
+          "opponent": "Jok-a-Cola",
+          "owner": "Marcus Zamora",
+          "results": {
+            "3PM": "L",
+            "AST": "W",
+            "BLK": "W",
+            "FG%": "W",
+            "FT%": "L",
+            "PTS": "L",
+            "REB": "W",
+            "STL": "L",
+            "TO": "W"
+          },
+          "stats": {
+            "3PM": 67.0,
+            "AST": 150.0,
+            "BLK": 36.0,
+            "FG%": 0.46108949,
+            "FT%": 0.75735294,
+            "PTS": 644.0,
+            "REB": 239.0,
+            "STL": 37.0,
+            "TO": 75.0
           }
         },
         "Bouncing Balls on Faces": {
@@ -1191,7 +1222,7 @@
             "t": 0,
             "w": 4
           },
-          "opponent": "Pee-yew! whats that snell",
+          "opponent": "Blacky Chan",
           "owner": "Robert Rolison",
           "results": {
             "3PM": "W",
@@ -1309,37 +1340,6 @@
             "TO": 60.0
           }
         },
-        "Pee-yew! whats that snell": {
-          "category_record": {
-            "l": 4,
-            "t": 0,
-            "w": 5
-          },
-          "opponent": "Jok-a-Cola",
-          "owner": "Marcus Zamora",
-          "results": {
-            "3PM": "L",
-            "AST": "W",
-            "BLK": "W",
-            "FG%": "W",
-            "FT%": "L",
-            "PTS": "L",
-            "REB": "W",
-            "STL": "L",
-            "TO": "W"
-          },
-          "stats": {
-            "3PM": 67.0,
-            "AST": 150.0,
-            "BLK": 36.0,
-            "FG%": 0.46108949,
-            "FT%": 0.75735294,
-            "PTS": 644.0,
-            "REB": 239.0,
-            "STL": 37.0,
-            "TO": 75.0
-          }
-        },
         "Skinny Winkler": {
           "category_record": {
             "l": 3,
@@ -1387,7 +1387,7 @@
         },
         {
           "away": "Big honey",
-          "home": "Pee-yew! whats that snell",
+          "home": "Blacky Chan",
           "winner": "HOME"
         },
         {
@@ -1409,7 +1409,7 @@
             "t": 0,
             "w": 4
           },
-          "opponent": "Pee-yew! whats that snell",
+          "opponent": "Blacky Chan",
           "owner": "Connor Ferrari",
           "results": {
             "3PM": "L",
@@ -1432,6 +1432,37 @@
             "REB": 313.0,
             "STL": 45.0,
             "TO": 92.0
+          }
+        },
+        "Blacky Chan": {
+          "category_record": {
+            "l": 4,
+            "t": 0,
+            "w": 5
+          },
+          "opponent": "Big honey",
+          "owner": "Marcus Zamora",
+          "results": {
+            "3PM": "W",
+            "AST": "L",
+            "BLK": "W",
+            "FG%": "L",
+            "FT%": "W",
+            "PTS": "W",
+            "REB": "L",
+            "STL": "L",
+            "TO": "W"
+          },
+          "stats": {
+            "3PM": 102.0,
+            "AST": 178.0,
+            "BLK": 28.0,
+            "FG%": 0.49122807,
+            "FT%": 0.84671533,
+            "PTS": 834.0,
+            "REB": 238.0,
+            "STL": 44.0,
+            "TO": 82.0
           }
         },
         "Bouncing Balls on Faces": {
@@ -1651,37 +1682,6 @@
             "TO": 59.0
           }
         },
-        "Pee-yew! whats that snell": {
-          "category_record": {
-            "l": 4,
-            "t": 0,
-            "w": 5
-          },
-          "opponent": "Big honey",
-          "owner": "Marcus Zamora",
-          "results": {
-            "3PM": "W",
-            "AST": "L",
-            "BLK": "W",
-            "FG%": "L",
-            "FT%": "W",
-            "PTS": "W",
-            "REB": "L",
-            "STL": "L",
-            "TO": "W"
-          },
-          "stats": {
-            "3PM": 102.0,
-            "AST": 178.0,
-            "BLK": 28.0,
-            "FG%": 0.49122807,
-            "FT%": 0.84671533,
-            "PTS": 834.0,
-            "REB": 238.0,
-            "STL": 44.0,
-            "TO": 82.0
-          }
-        },
         "Skinny Winkler": {
           "category_record": {
             "l": 5,
@@ -1733,7 +1733,7 @@
           "winner": "HOME"
         },
         {
-          "away": "Pee-yew! whats that snell",
+          "away": "Blacky Chan",
           "home": "Maxey Pad",
           "winner": "AWAY"
         },
@@ -1774,6 +1774,37 @@
             "REB": 205.0,
             "STL": 53.0,
             "TO": 90.0
+          }
+        },
+        "Blacky Chan": {
+          "category_record": {
+            "l": 3,
+            "t": 0,
+            "w": 6
+          },
+          "opponent": "Maxey Pad",
+          "owner": "Marcus Zamora",
+          "results": {
+            "3PM": "W",
+            "AST": "W",
+            "BLK": "W",
+            "FG%": "W",
+            "FT%": "L",
+            "PTS": "W",
+            "REB": "L",
+            "STL": "W",
+            "TO": "L"
+          },
+          "stats": {
+            "3PM": 86.0,
+            "AST": 175.0,
+            "BLK": 26.0,
+            "FG%": 0.47848537,
+            "FT%": 0.79268293,
+            "PTS": 772.0,
+            "REB": 257.0,
+            "STL": 40.0,
+            "TO": 87.0
           }
         },
         "Bouncing Balls on Faces": {
@@ -1835,7 +1866,7 @@
             "PTS": 759.0,
             "REB": 289.0,
             "STL": 47.0,
-            "TO": 101.0
+            "TO": 100.0
           }
         },
         "Funky HeadHunters": {
@@ -1937,7 +1968,7 @@
             "t": 0,
             "w": 3
           },
-          "opponent": "Pee-yew! whats that snell",
+          "opponent": "Blacky Chan",
           "owner": "Jacob Rolison",
           "results": {
             "3PM": "L",
@@ -1991,37 +2022,6 @@
             "REB": 135.0,
             "STL": 27.0,
             "TO": 49.0
-          }
-        },
-        "Pee-yew! whats that snell": {
-          "category_record": {
-            "l": 3,
-            "t": 0,
-            "w": 6
-          },
-          "opponent": "Maxey Pad",
-          "owner": "Marcus Zamora",
-          "results": {
-            "3PM": "W",
-            "AST": "W",
-            "BLK": "W",
-            "FG%": "W",
-            "FT%": "L",
-            "PTS": "W",
-            "REB": "L",
-            "STL": "W",
-            "TO": "L"
-          },
-          "stats": {
-            "3PM": 86.0,
-            "AST": 175.0,
-            "BLK": 26.0,
-            "FG%": 0.47848537,
-            "FT%": 0.79268293,
-            "PTS": 772.0,
-            "REB": 257.0,
-            "STL": 40.0,
-            "TO": 87.0
           }
         },
         "Skinny Winkler": {
