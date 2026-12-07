@@ -61,30 +61,44 @@ def box_scores_are_final(boxes: list[Any]) -> bool:
     return True
 
 
-def period_end_before_today(
+def period_has_ended(
     client: EspnClient, period: int, today: date | None = None
 ) -> bool:
-    """True when the matchup period's end date is strictly before today."""
+    """
+    True when this matchup period is over and safe to recap.
+
+    Prefer ESPN advancement signals over calendar end dates. Fantasy weeks often
+    derive an end date that lands on Monday (UTC / late Sunday games), so a
+    strict ``end < today`` check would skip the Monday morning cron and keep
+    reporting the previous week.
+    """
     today = today or date.today()
+    scoring_ids = client.matchup_period_scoring_ids(period)
+    current_sp = int(getattr(client.league, "scoringPeriodId", 0) or 0)
+    current_mp = int(getattr(client.league, "currentMatchupPeriod", 0) or 0)
+
+    # Strongest signal: ESPN has moved past this matchup's scoring days / week.
+    if scoring_ids and current_sp > max(scoring_ids):
+        return True
+    if current_mp > period:
+        return True
+
     _, end = client.period_date_range(period)
     if end is not None:
         return end < today
 
-    # Date map unavailable: fall back to scoring-period advancement.
-    # A period is over once ESPN's current scoring period is past the last
-    # scoring id of this matchup. This avoids assuming a 7-day week.
-    scoring_ids = client.matchup_period_scoring_ids(period)
-    if not scoring_ids:
-        return False
-    current_sp = int(getattr(client.league, "scoringPeriodId", 0) or 0)
-    return current_sp > max(scoring_ids)
+    return False
+
+
+# Backwards-compatible alias used by older call sites / docs.
+period_end_before_today = period_has_ended
 
 
 def is_period_complete(
     client: EspnClient, period: int, today: date | None = None
 ) -> bool:
     today = today or date.today()
-    if not period_end_before_today(client, period, today=today):
+    if not period_has_ended(client, period, today=today):
         return False
     boxes = client.box_scores_for_period(period)
     return box_scores_are_final(boxes)

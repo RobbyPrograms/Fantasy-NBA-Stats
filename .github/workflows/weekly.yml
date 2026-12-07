@@ -2,9 +2,11 @@ name: Weekly Fantasy Recap
 
 on:
   schedule:
-    # 13:00 UTC Mondays ≈ 6:00 AM Mountain (MST) / 7:00 AM (MDT).
-    # GitHub cron can run several minutes late.
-    - cron: "0 13 * * 1"
+    # Mondays ~6:17 AM Mountain (MST) / 7:17 AM (MDT).
+    # Avoid minute 0 — GitHub docs warn top-of-hour schedules can be delayed
+    # or dropped under Actions load. Manual "Run workflow" does NOT exercise
+    # this cron; schedule runs appear as "schedule" (not "Manually run by …").
+    - cron: "17 13 * * 1"
   workflow_dispatch:
     inputs:
       period:

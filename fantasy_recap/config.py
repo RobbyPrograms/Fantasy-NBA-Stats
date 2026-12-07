@@ -44,10 +44,10 @@ TIEBREAKER: Literal[
 ] = "h2h_record"
 
 # Expected standings through week 3 (category W-L-T) for --through validation.
-# Use current ESPN names. "Pee-yew!..." was formerly "Generator Baby".
+# Use current ESPN names. Formerly "Generator Baby" / "Pee-yew! whats that snell".
 VALIDATION_THROUGH_3: dict[str, tuple[int, int, int]] = {
     "Kessler and Co.": (18, 9, 0),
-    "Pee-yew! whats that snell": (16, 10, 1),
+    "Blacky Chan": (16, 10, 1),
     "Bouncing Balls on Faces": (14, 13, 0),
     "Big honey": (14, 13, 0),
     "Maxey Pad": (14, 13, 0),

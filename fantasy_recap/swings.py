@@ -139,7 +139,7 @@ def build_swings(
                 if matchup_flip:
                     headline = (
                         f"Without {player.name}, {team} loses the matchup "
-                        f"({before} → {after})"
+                        f"({before} -> {after})"
                     )
                 else:
                     headline = (

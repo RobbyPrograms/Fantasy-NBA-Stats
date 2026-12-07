@@ -249,12 +249,12 @@ def run_recap(
     body = plain_text_summary(period, winners, losers, standings)
     print("\n" + body)
     print("\n=== Playoff format (from ESPN) ===")
-    print(playoffs.settings.format_blurb)
+    _safe_print(playoffs.settings.format_blurb)
     for line in playoffs.bracket_lines:
-        print(line)
+        _safe_print(line)
     print("\n=== Difference makers ===")
     for event in swings.events:
-        print(f"  {event.headline} [{', '.join(event.flips)}]")
+        _safe_print(f"  {event.headline} [{', '.join(event.flips)}]")
 
     if dry_run:
         print("[dry-run] Skipping email/ntfy. Images + history written.")
@@ -342,6 +342,15 @@ def _try_failure_mail(subject: str, body: str, *, dry_run: bool) -> None:
         return
     send_failure_email(settings, subject=subject, body=body)
     send_ntfy(settings.ntfy_topic, title=subject, message=body[:500])
+
+
+def _safe_print(text: str) -> None:
+    """Print without crashing on Windows consoles that can't encode Unicode."""
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+        print(text.encode(encoding, errors="replace").decode(encoding, errors="replace"))
 
 
 def _howto_for_exception(exc: Exception) -> str:

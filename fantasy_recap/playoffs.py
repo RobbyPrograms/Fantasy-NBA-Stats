@@ -65,7 +65,7 @@ def load_playoff_settings(league: Any, current_week: int) -> PlayoffSettings:
     if playoff_teams == 6:
         bracket = (
             f"Top {playoff_teams} make it after Week {reg}. "
-            f"Seeds 1–2 get a first-round bye; 3-vs-6 and 4-vs-5 in Week {reg + 1}; "
+            f"Seeds 1-2 get a first-round bye; 3-vs-6 and 4-vs-5 in Week {reg + 1}; "
             f"semis Week {reg + 2}; finals Week {reg + 3}. "
             f"Playoff matchups are {length}-week; seeding tiebreaker: {seed_rule}"
             f"{'; reseed enabled' if reseed else '; no reseed'}."
